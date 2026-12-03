@@ -55,7 +55,7 @@ public class ProfilLivreur {
     @Column(precision = 5, scale = 2)
     private BigDecimal tauxAcceptation;
 
-    @Column(precision = 10, scale = 2, nullable = false)
+    @Column(name = "solde_a_percevoir_dh", precision = 10, scale = 2, nullable = false)
     @Builder.Default
     private BigDecimal soldeAPercevoirDh = BigDecimal.ZERO;
 }

@@ -29,16 +29,16 @@ public class RegleTarifaire {
     private TypeVehicule vehicule;
 
     // Grille par tranches jusqu'à 8 km (Section 9.2 & 19.4)
-    @Column(precision = 8, scale = 2, nullable = false)
+    @Column(name = "prix_tranche_0_a_2_km", precision = 8, scale = 2, nullable = false)
     private BigDecimal prixTranche0a2Km; // P_min (ECO: 10, MOTO: 15, AUTO: 25)
 
-    @Column(precision = 8, scale = 2, nullable = false)
+    @Column(name = "prix_tranche_2_a_4_km", precision = 8, scale = 2, nullable = false)
     private BigDecimal prixTranche2a4Km; // ECO: 14, MOTO: 19, AUTO: 30
 
-    @Column(precision = 8, scale = 2, nullable = false)
+    @Column(name = "prix_tranche_4_a_6_km", precision = 8, scale = 2, nullable = false)
     private BigDecimal prixTranche4a6Km; // ECO: 18, MOTO: 24, AUTO: 40
 
-    @Column(precision = 8, scale = 2, nullable = false)
+    @Column(name = "prix_tranche_6_a_8_km", precision = 8, scale = 2, nullable = false)
     private BigDecimal prixTranche6a8Km; // ECO: 23, MOTO: 30, AUTO: 50
 
     // Paramètres kilométriques au-delà de 8 km ou formule continue (Section 19.2)
@@ -48,6 +48,7 @@ public class RegleTarifaire {
     @Column(precision = 8, scale = 2, nullable = false)
     private BigDecimal coeffKmSupplementaire; // X (ECO: 2.00, MOTO: 2.50, AUTO: 5.00)
 
+    @Column(name = "utiliser_grille_jusqua_8_km")
     private boolean utiliserGrilleJusqua8Km; // Recommandation Section 19.4
 
     // Frais de service et Options (Section 9.3 & 9.4)
@@ -63,7 +64,7 @@ public class RegleTarifaire {
     @Column(precision = 8, scale = 2, nullable = false)
     private BigDecimal supplementCreneauGaranti; // 5.00 DH
 
-    @Column(precision = 8, scale = 2, nullable = false)
+    @Column(name = "tarif_attente_par_10_min", precision = 8, scale = 2, nullable = false)
     private BigDecimal tarifAttentePar10Min; // 5.00 DH après 10 min de franchise
 
     @Column(precision = 8, scale = 2, nullable = false)
@@ -87,3 +88,4 @@ public class RegleTarifaire {
     @Column(nullable = false)
     private boolean actif;
 }
+
