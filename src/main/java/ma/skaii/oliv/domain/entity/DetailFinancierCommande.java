@@ -86,7 +86,7 @@ public class DetailFinancierCommande {
     @Column(nullable = false)
     private StatutPaiement statutPaiement;
 
-    @Column(precision = 10, scale = 2, nullable = false)
+    @Column(name = "montant_cod_a_encaisser_marchandise_dh", precision = 10, scale = 2, nullable = false)
     @Builder.Default
     private BigDecimal montantCodAEncaisserMarchandiseDh = BigDecimal.ZERO; // Argent encaissé pour le compte de l'expéditeur
 
